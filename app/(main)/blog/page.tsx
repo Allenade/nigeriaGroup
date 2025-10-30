@@ -1,9 +1,10 @@
 "use client";
 
+import { useState } from "react";
+import Image from "next/image";
 import { SimpleSearchBar } from "@/components/features/SimpleSearchBar";
 import { Button } from "@/components/ui/button";
 import { Calendar, MapPin, ChevronDown } from "lucide-react";
-import { motion } from "framer-motion";
 
 const blogPosts = [
   {
@@ -22,25 +23,39 @@ const blogPosts = [
   },
   {
     id: 2,
-    title: "Mentorship Program - Free",
+    title: "Business Networking Meetup",
     description:
-      "Connect with experienced Nigerian professionals in your field for career guidance.",
-    topBadge: "100% Free",
-    topBadgeColor: "bg-green-600",
-    category: "Program",
-    categoryBadge: "New",
-    categoryBadgeColor: "bg-green-500",
-    date: "Ongoing",
-    location: "Online",
+      "Connect with entrepreneurs and business leaders across various industries.",
+    topBadge: "Limited Spots",
+    topBadgeColor: "bg-red-600",
+    category: "Networking",
+    categoryBadge: "Hot",
+    categoryBadgeColor: "bg-orange-500",
+    date: "April 20, 2024",
+    location: "Abuja, Nigeria",
     imageUrl: "/Image/professionals.svg",
   },
   {
     id: 3,
-    title: "Business Networking Summit",
+    title: "NaijaFestVal Pepper-Fest",
+    description:
+      "Celebrate Nigerian culture with food, music, and entertainment for the whole family.",
+    topBadge: "Just Added",
+    topBadgeColor: "bg-red-600",
+    category: "Festival",
+    categoryBadge: "New",
+    categoryBadgeColor: "bg-green-500",
+    date: "May 5-6, 2024",
+    location: "Port Harcourt, Nigeria",
+    imageUrl: "/Image/professionals.svg",
+  },
+  {
+    id: 4,
+    title: "Business Networking Meetup",
     description:
       "Connect with entrepreneurs and business leaders across various industries.",
     topBadge: "Limited Spots",
-    topBadgeColor: "bg-orange-600",
+    topBadgeColor: "bg-red-600",
     category: "Networking",
     categoryBadge: "Featured",
     categoryBadgeColor: "bg-[#061B47]",
@@ -49,13 +64,41 @@ const blogPosts = [
     imageUrl: "/Image/professionals.svg",
   },
   {
-    id: 4,
-    title: "Career Development Workshop",
+    id: 5,
+    title: "NaijaFestVal Pepper-Fest",
     description:
-      "Learn essential skills for career advancement from industry experts.",
-    topBadge: "Early Bird 25% Off",
+      "Celebrate Nigerian culture with food, music, and entertainment for the whole family.",
+    topBadge: "Just Added",
     topBadgeColor: "bg-red-600",
-    category: "Workshop",
+    category: "Festival",
+    categoryBadge: "Hot",
+    categoryBadgeColor: "bg-orange-500",
+    date: "May 5-6, 2024",
+    location: "Port Harcourt, Nigeria",
+    imageUrl: "/Image/professionals.svg",
+  },
+  {
+    id: 6,
+    title: "Nigerian Tech Conference 2024",
+    description:
+      "Join 500+ Nigerian tech professionals for networking, workshops, and keynote sessions.",
+    topBadge: "Early Bird 30% Off",
+    topBadgeColor: "bg-red-600",
+    category: "Event",
+    categoryBadge: "Featured",
+    categoryBadgeColor: "bg-[#061B47]",
+    date: "March 15-17, 2024",
+    location: "Lagos, Nigeria",
+    imageUrl: "/Image/professionals.svg",
+  },
+  {
+    id: 7,
+    title: "NaijaFestVal Pepper-Fest",
+    description:
+      "Celebrate Nigerian culture with food, music, and entertainment for the whole family.",
+    topBadge: "Just Added",
+    topBadgeColor: "bg-red-600",
+    category: "Festival",
     categoryBadge: "New",
     categoryBadgeColor: "bg-green-500",
     date: "May 5-6, 2024",
@@ -63,30 +106,30 @@ const blogPosts = [
     imageUrl: "/Image/professionals.svg",
   },
   {
-    id: 5,
-    title: "Tech Innovation Hackathon",
+    id: 8,
+    title: "Nigerian Tech Conference 2024",
     description:
-      "48-hour coding challenge with prizes and networking opportunities.",
-    topBadge: "Registration Open",
-    topBadgeColor: "bg-blue-600",
+      "Join 500+ Nigerian tech professionals for networking, workshops, and keynote sessions.",
+    topBadge: "Early Bird 30% Off",
+    topBadgeColor: "bg-red-600",
     category: "Event",
     categoryBadge: "Featured",
     categoryBadgeColor: "bg-[#061B47]",
-    date: "June 10-12, 2024",
+    date: "March 15-17, 2024",
     location: "Lagos, Nigeria",
     imageUrl: "/Image/professionals.svg",
   },
   {
-    id: 6,
-    title: "Women in Leadership Forum",
+    id: 9,
+    title: "Business Networking Meetup",
     description:
-      "Empowering Nigerian women through mentorship and leadership development.",
-    topBadge: "Free Event",
-    topBadgeColor: "bg-green-600",
-    category: "Forum",
-    categoryBadge: "New",
-    categoryBadgeColor: "bg-green-500",
-    date: "July 15, 2024",
+      "Connect with entrepreneurs and business leaders across various industries.",
+    topBadge: "Limited Spots",
+    topBadgeColor: "bg-red-600",
+    category: "Networking",
+    categoryBadge: "Hot",
+    categoryBadgeColor: "bg-orange-500",
+    date: "April 20, 2024",
     location: "Abuja, Nigeria",
     imageUrl: "/Image/professionals.svg",
   },
@@ -98,49 +141,42 @@ export default function BlogPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-white">
-      {/* Header with Search */}
-      <motion.section
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="bg-white border-b py-6"
-      >
-        <div className="container max-w-5xl mx-auto px-4 sm:px-6">
-          <SimpleSearchBar onSearch={handleSearch} />
+    <div className="min-h-screen bg-white">
+      {/* Header Section */}
+      <div className="bg-white border-b">
+        <div className="container max-w-7xl mx-auto px-4 sm:px-6 py-8">
+          <div className="text-center mb-8">
+            <h1 className="text-3xl font-bold text-gray-900 mb-2">
+              NigerianGroups.com
+            </h1>
+          </div>
+
+          {/* Search Bar */}
+          <div className="max-w-4xl mx-auto">
+            <SimpleSearchBar onSearch={handleSearch} />
+          </div>
         </div>
-      </motion.section>
+      </div>
 
       {/* Main Content */}
-      <div className="container max-w-5xl mx-auto px-4 sm:px-6 py-8">
-        {/* Ad Preview Banner */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="mb-8 bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center h-[90px]"
-        >
+      <div className="container max-w-7xl mx-auto px-4 sm:px-6 py-8">
+        {/* Ads Preview (728×90) */}
+        <div className="mb-8 bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center h-[90px]">
           <p className="text-gray-400 text-sm font-medium">
             Ads Preview (728×90)
           </p>
-        </motion.div>
+        </div>
 
         {/* Deals & Opportunities Section */}
         <div className="bg-white">
           {/* Header */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="flex items-center justify-between mb-6"
-          >
+          <div className="flex items-center justify-between mb-6">
             <div>
               <h2 className="text-2xl font-bold text-gray-900 mb-1">
                 Deals & Opportunities
               </h2>
               <p className="text-sm text-gray-600">
-                Exclusive offers, events, and opportunities for our community
-                members
+                Exclusive offers, events, and opportunities for our community members
               </p>
             </div>
             <Button
@@ -150,17 +186,13 @@ export default function BlogPage() {
               Popular
               <ChevronDown className="h-4 w-4" />
             </Button>
-          </motion.div>
+          </div>
 
-          {/* Blog Posts Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {blogPosts.map((post, index) => (
-              <motion.div
+          {/* Blog Posts Grid - 3 Columns on Desktop */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            {blogPosts.map((post) => (
+              <div
                 key={post.id}
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.4 + index * 0.1 }}
-                whileHover={{ scale: 1.02, y: -5 }}
                 className="border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow bg-white flex flex-col h-full"
               >
                 {/* Image */}
@@ -196,7 +228,7 @@ export default function BlogPage() {
                       {post.title}
                     </h3>
 
-                    <p className="text-sm text-gray-600 mb-4">
+                    <p className="text-sm text-gray-600 mb-4 line-clamp-2">
                       {post.description}
                     </p>
 
@@ -212,32 +244,30 @@ export default function BlogPage() {
                     </div>
                   </div>
 
-                  <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                    <Button className="w-full bg-[#061B47] hover:bg-[#0a2558] text-white font-semibold mt-auto">
-                      Register now
-                    </Button>
-                  </motion.div>
+                  <Button className="w-full bg-[#061B47] hover:bg-[#0a2558] text-white font-semibold mt-auto">
+                    Register now
+                  </Button>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
 
+          {/* Ads Preview (728×90) */}
+          <div className="mb-8 bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center h-[90px]">
+            <p className="text-gray-400 text-sm font-medium">
+              Ads Preview (728×90)
+            </p>
+          </div>
+
           {/* Load More Button */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 1 }}
-            className="flex justify-center mt-8"
-          >
-            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-              <Button
-                variant="outline"
-                className="border-2 border-gray-300 px-8 py-2 font-medium hover:bg-gray-50"
-              >
-                Load More
-              </Button>
-            </motion.div>
-          </motion.div>
+          <div className="flex justify-center mt-8">
+            <Button
+              variant="outline"
+              className="border-2 border-gray-300 px-8 py-2 font-medium hover:bg-gray-50"
+            >
+              Load More
+            </Button>
+          </div>
         </div>
       </div>
     </div>

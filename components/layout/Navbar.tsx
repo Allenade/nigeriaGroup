@@ -82,7 +82,7 @@ export function Navbar() {
               </>
             ) : (
               <>
-                <Link href="/login">
+                <Link href="/auth/signin">
                   <Button
                     variant="ghost"
                     size="sm"
@@ -212,7 +212,7 @@ export function Navbar() {
               </>
             ) : (
               <>
-                <Link href="/login" className="block" onClick={toggleMobileMenu}>
+                <Link href="/auth/signin" className="block" onClick={toggleMobileMenu}>
                   <Button
                     variant="outline"
                     className="w-full border-2 border-[#061B47]"

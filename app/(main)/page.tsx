@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { SearchBar } from "@/components/features/SearchBar";
 import { GroupCard } from "@/components/features/GroupCard";
 import { CategoryCard } from "@/components/features/CategoryCard";
@@ -101,8 +102,8 @@ export default function Home() {
       </section>
 
       {/* Popular Groups */}
-      <section className="py-8 sm:py-12 md:py-16 flex justify-center items-center">
-        <div className="container px-4 sm:px-6">
+      <section className="py-8 sm:py-12 md:py-16">
+        <div className="container mx-auto px-4 sm:px-6">
           <div className="text-center mb-6 sm:mb-8 md:mb-10">
             <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">
               Popular Groups
@@ -113,7 +114,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid gap-4 sm:gap-6 grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto">
+          <div className="grid gap-4 sm:gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 max-w-7xl mx-auto">
             {sampleGroups.map((group) => (
               <GroupCard key={group.id} group={group} />
             ))}
@@ -140,99 +141,118 @@ export default function Home() {
           </div>
 
           {/* Featured Group Card */}
-          <div className="bg-white rounded-xl sm:rounded-2xl p-4 sm:p-6 md:p-8 border border-gray-200">
-            <div className="flex flex-col md:flex-row gap-4 sm:gap-6">
-              {/* Logo */}
-              <div className="shrink-0 mx-auto md:mx-0">
-                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl sm:rounded-2xl bg-[#1a3d2e] flex items-center justify-center overflow-hidden">
-                  <img
-                    src="/Image/professionals.svg"
-                    alt="Nigerian Medical Association International"
-                    className="w-full h-full object-cover"
-                  />
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:items-stretch">
+            {/* Left - Content Card */}
+            <div className="lg:col-span-2">
+              <div className="bg-white rounded-xl sm:rounded-2xl border border-gray-200 p-4 sm:p-6 md:p-8 h-full">
+                <div className="flex gap-4">
+                  {/* Logo */}
+                  <div className="shrink-0">
+                    <div className="w-16 h-16 rounded-xl bg-[#1a3d2e] flex items-center justify-center overflow-hidden">
+                      <Image
+                        src="/Image/professionals.svg"
+                        alt="Nigerian Medical Association International"
+                        width={64}
+                        height={64}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Content */}
+                  <div className="flex-1 space-y-3">
+                    {/* Header with Badge */}
+                    <div className="flex items-start justify-between gap-3">
+                      <h3 className="text-lg font-bold text-gray-900">
+                        Nigerian Medical Association International
+                      </h3>
+                      <Badge className="bg-blue-600 text-white hover:bg-blue-700 text-xs px-3 py-1 shrink-0">
+                        Professional
+                      </Badge>
+                    </div>
+
+                    {/* Description */}
+                    <p className="text-sm text-gray-600 leading-relaxed">
+                      The Nigerian Medical Association International (NMAI) is a global network of Nigerian healthcare 
+                      professionals dedicated to advancing medical practice, research, and healthcare delivery. We organize 
+                      medical conferences, continuing education programs, and provide mentorship opportunities to young 
+                      physicians worldwide.
+                    </p>
+
+                    {/* Info Row */}
+                    <div className="flex flex-wrap items-center gap-4 text-xs text-gray-600">
+                      <div className="flex items-center gap-2">
+                        <MapPin className="h-3 w-3" />
+                        <span className="font-medium">Coverage:</span>
+                        <span>Global Network</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Users className="h-3 w-3" />
+                        <span>3,500 members</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Calendar className="h-3 w-3" />
+                        <span>Monthly Virtual, Quarterly Regional</span>
+                      </div>
+                    </div>
+
+                    {/* Tags */}
+                    <div className="flex flex-wrap gap-2">
+                      <Badge variant="secondary" className="px-3 py-1 text-xs">
+                        Professional
+                      </Badge>
+                      <Badge variant="secondary" className="px-3 py-1 text-xs">
+                        Networking
+                      </Badge>
+                      <Badge variant="secondary" className="px-3 py-1 text-xs">
+                        Monthly Events
+                      </Badge>
+                    </div>
+
+                    {/* Actions */}
+                    <div className="flex items-center justify-between pt-2">
+                      <div className="flex items-center gap-2">
+                        <button className="p-1.5 hover:bg-gray-100 rounded-full transition-colors">
+                          <Phone className="h-4 w-4 text-gray-600" />
+                        </button>
+                        <button className="p-1.5 hover:bg-gray-100 rounded-full transition-colors">
+                          <Globe className="h-4 w-4 text-gray-600" />
+                        </button>
+                        <button className="p-1.5 hover:bg-gray-100 rounded-full transition-colors">
+                          <Share2 className="h-4 w-4 text-gray-600" />
+                        </button>
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="border-gray-300 hover:border-gray-400 text-xs"
+                        >
+                          View Profile
+                        </Button>
+                        <Button size="sm" className="bg-[#061B47] hover:bg-[#0a2558] text-xs">
+                          Message
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
+            </div>
 
-              {/* Content */}
-              <div className="flex-1 space-y-3 sm:space-y-4">
-                {/* Header */}
-                <div className="flex flex-col sm:flex-row items-start justify-between gap-2 sm:gap-3">
-                  <h3 className="text-xl sm:text-2xl font-bold text-gray-900">
-                    Nigerian Medical Association International
-                  </h3>
-                  <Badge className="shrink-0 bg-blue-50 text-blue-700 border-blue-200 text-xs sm:text-sm px-3 sm:px-4 py-1">
-                    Professional
-                  </Badge>
-                </div>
-
-                {/* Description */}
-                <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
-                  The Nigerian Medical Association International (NMAI) is a
-                  global network of Nigerian healthcare professionals dedicated
-                  to advancing medical practice, research, and healthcare
-                  delivery. We organize medical conferences, continuing
-                  education programs, and provide mentorship opportunities to
-                  young physicians worldwide.
-                </p>
-
-                {/* Info Row */}
-                <div className="flex flex-wrap items-center gap-3 sm:gap-4 md:gap-6 text-xs sm:text-sm text-gray-600">
-                  <div className="flex items-center gap-2">
-                    <MapPin className="h-4 w-4" />
-                    <span className="font-medium">Coverage:</span>
-                    <span>Global Network</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Users className="h-4 w-4" />
-                    <span>3,500 members</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Calendar className="h-4 w-4" />
-                    <span className="hidden sm:inline">Monthly Virtual, Quarterly Regional</span>
-                    <span className="sm:hidden">Monthly/Quarterly</span>
-                  </div>
-                </div>
-
-                {/* Tags */}
-                <div className="flex flex-wrap gap-2 sm:gap-3">
-                  <Badge variant="secondary" className="px-3 sm:px-4 py-1 text-xs sm:text-sm">
-                    Professional
-                  </Badge>
-                  <Badge variant="secondary" className="px-3 sm:px-4 py-1 text-xs sm:text-sm">
-                    Networking
-                  </Badge>
-                  <Badge variant="secondary" className="px-3 sm:px-4 py-1 text-xs sm:text-sm">
-                    Monthly Events
-                  </Badge>
-                </div>
-
-                {/* Actions */}
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-0 pt-3 sm:pt-4">
-                  <div className="flex items-center justify-center sm:justify-start gap-3">
-                    <button className="p-2 hover:bg-gray-100 rounded-full transition-colors">
-                      <Phone className="h-4 w-4 sm:h-5 sm:w-5 text-gray-600" />
-                    </button>
-                    <button className="p-2 hover:bg-gray-100 rounded-full transition-colors">
-                      <Globe className="h-4 w-4 sm:h-5 sm:w-5 text-gray-600" />
-                    </button>
-                    <button className="p-2 hover:bg-gray-100 rounded-full transition-colors">
-                      <Share2 className="h-4 w-4 sm:h-5 sm:w-5 text-gray-600" />
-                    </button>
-                  </div>
-
-                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3">
-                    <Button
-                      variant="outline"
-                      className="border-2 border-gray-300 hover:border-gray-400 text-sm w-full sm:w-auto"
-                    >
-                      View Profile
-                    </Button>
-                    <Button className="bg-[#061B47] hover:bg-[#0a2558] text-sm w-full sm:w-auto">
-                      <MessageCircle className="h-4 w-4 mr-2" />
-                      Message
-                    </Button>
-                  </div>
-                </div>
+            {/* Right - Image (Separate Div) - Desktop Only */}
+            <div className="hidden lg:block lg:col-span-1 lg:self-stretch">
+              <div className="relative w-full h-full rounded-xl overflow-hidden bg-gradient-to-br from-blue-50 via-orange-50 to-green-50">
+                <Image
+                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=600&fit=crop"
+                  alt="Featured Group - People collaborating"
+                  fill
+                  className="object-cover"
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                  }}
+                />
               </div>
             </div>
           </div>
@@ -398,12 +418,12 @@ export default function Home() {
 const sampleGroups: Group[] = [
   {
     id: "1",
-    name: "Nigerian Professionals Network",
+    name: "Nigerian Students Union Harvard",
     description:
-      "Connecting Nigerian professionals in the New York  tri-state area for networking, mentorship, and career development.",
-    memberCount: 156,
-    category: "Professional",
-    location: "NYC",
+      "Supporting Nigerian students at Harvard University through academic support, social activities, and cultural activities.",
+    memberCount: 289,
+    category: "Student",
+    location: "Cambridge, MA",
     imageUrl: "/Image/professionals.svg",
     isPublic: true,
     createdAt: "2024-01-01",
@@ -411,12 +431,12 @@ const sampleGroups: Group[] = [
   },
   {
     id: "2",
-    name: "Lagos Tech Community",
+    name: "Nigerian Students Union Harvard",
     description:
-      "A vibrant community of tech enthusiasts, developers, and entrepreneurs building the future of technology in Lagos.",
-    memberCount: 342,
-    category: "Technology",
-    location: "Lagos, Nigeria",
+      "Supporting Nigerian students at Harvard University through academic support, social activities, and cultural activities.",
+    memberCount: 289,
+    category: "Student",
+    location: "Cambridge, MA",
     imageUrl: "/Image/professionals.svg",
     isPublic: true,
     createdAt: "2024-01-01",
@@ -424,12 +444,12 @@ const sampleGroups: Group[] = [
   },
   {
     id: "3",
-    name: "Naija Students UK",
+    name: "Nigerian Students Union Harvard",
     description:
-      "Supporting Nigerian students across UK universities with academic resources, social events, and cultural activities.",
+      "Supporting Nigerian students at Harvard University through academic support, social activities, and cultural activities.",
     memberCount: 289,
     category: "Student",
-    location: "London, UK",
+    location: "Cambridge, MA",
     imageUrl: "/Image/professionals.svg",
     isPublic: true,
     createdAt: "2024-01-01",
@@ -437,12 +457,12 @@ const sampleGroups: Group[] = [
   },
   {
     id: "4",
-    name: "Nigerian Business Network",
+    name: "Nigerian Professionals Network NYC",
     description:
-      "Empowering Nigerian entrepreneurs and business owners with opportunities for collaboration and growth.",
-    memberCount: 428,
-    category: "Business",
-    location: "Toronto, Canada",
+      "Connecting Nigerian professionals in the New York tri-state area for networking, mentorship, and career development.",
+    memberCount: 156,
+    category: "Professional",
+    location: "New York, NY",
     imageUrl: "/Image/professionals.svg",
     isPublic: true,
     createdAt: "2024-01-01",
@@ -463,12 +483,12 @@ const sampleGroups: Group[] = [
   },
   {
     id: "6",
-    name: "Nigerian Business Network",
+    name: "Lagos Tech Community",
     description:
-      "Empowering Nigerian entrepreneurs and business owners with opportunities for collaboration and growth.",
-    memberCount: 428,
-    category: "Business",
-    location: "Toronto, Canada",
+      "A vibrant community of tech enthusiasts, developers, and entrepreneurs building the future of technology in Lagos.",
+    memberCount: 342,
+    category: "Cultural",
+    location: "Lagos, Nigeria",
     imageUrl: "/Image/professionals.svg",
     isPublic: true,
     createdAt: "2024-01-01",
